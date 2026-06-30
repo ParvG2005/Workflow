@@ -21,10 +21,8 @@ from . import config
 
 
 def tier_of(trial_id: str) -> str | None:
-    for tier in config.TIERS:
-        if trial_id.startswith(tier + "__") or trial_id == tier:
-            return tier
-    return None
+    prefix = trial_id.split("__", 1)[0]
+    return prefix or None
 
 
 @dataclass

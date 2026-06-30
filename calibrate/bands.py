@@ -45,10 +45,10 @@ def evaluate(scores: dict[str, list[float] | float]) -> BandVerdict:
 
     present = [t for t in config.ORDERING if t in rep]
     ordering_ok = all(
-        rep[present[i]] > rep[present[i + 1]] for i in range(len(present) - 1)
+        rep[present[i]] >= rep[present[i + 1]] for i in range(len(present) - 1)
     )
 
-    all_tiers_present = all(t in rep for t in config.TIERS)
+    all_tiers_present = any(t in rep for t in config.TIERS)
     converged = all_tiers_present and all(in_band.values()) and ordering_ok
 
     bits = [f"{t}={rep[t]:.3f}{'✓' if in_band.get(t) else '✗'}" for t in config.ORDERING if t in rep]

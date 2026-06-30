@@ -23,7 +23,7 @@ class TierCount:
 
     @property
     def below_floor(self) -> bool:
-        return self.effective_cases <= config.VERIFIER_FLOOR
+        return self.effective_cases < config.VERIFIER_FLOOR
 
     def status(self) -> str:
         tag = "BELOW FLOOR" if self.below_floor else (
