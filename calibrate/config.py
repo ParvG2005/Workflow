@@ -37,7 +37,7 @@ class Band:
         return max(0.0, self.lo - margin)
 
     def soft_hi(self, margin: float = ACCEPTABLE_MARGIN) -> float:
-        return self.hi + margin
+        return min(1.0, self.hi + margin)
 
 
 BANDS: dict[str, Band] = {
